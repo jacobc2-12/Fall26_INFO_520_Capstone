@@ -42,6 +42,7 @@ Problem	- Resolution
 * “Model not found” errors	Model not offered in Region=us-central1. - Retyped the name and used gemini-3.8-flash through global location
 * Container failed to start -	Replaced them with real model ID and service URLs
 * Malformed_Function_Call from the agents - HTTPx client factory that adds a fresh ID token to every MCP request
+* Chat page showed no reply though curl worked - Normalized line endings in the page's stream reader
 
 GitHub Repository
 advising_agent/ 
