@@ -1,0 +1,2 @@
+TOOLS: ['create_ticket', 'get_ticket_status']
+CREATED: CallToolResult(content=[TextContent(type='text', text='{"ticket_id":"SWXQQVa6XrOfwO8ILCQN","status":"open"}', annotations=None, meta=None)], structured_content={'ticket_id': 'SWXQQVa6XrOfwO8ILCQN', 'status': 'open'}, meta={'io.modelcontextprotocol/serverInfo': {'name': 'tickets', 'version': '4.2.6'}}, data={'ticket_id': 'SWXQQVa6XrOfwO8ILCQN', 'status': 'open'}, is_error=False)
