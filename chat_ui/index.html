@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Coordinator Chat</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:16px;background:#f6f7f9;color:#17202b}
+h1{font-size:22px}
+#log{background:#fff;border:1px solid #d5dbe3;border-radius:8px;padding:12px;min-height:300px;max-height:60vh;overflow-y:auto}
+.msg{margin:8px 0;padding:8px 10px;border-radius:6px;white-space:pre-wrap}
+.you{background:#e3e9fb}.agent{background:#dff3f1}.err{background:#fde2e2}
+.who{font-size:12px;color:#566272;font-weight:600;margin-bottom:2px}
+form{display:flex;gap:8px;margin-top:12px}
+input{flex:1;padding:10px;font-size:16px;border:1px solid #d5dbe3;border-radius:6px}
+button{padding:10px 16px;font-size:16px;border:0;border-radius:6px;background:#2447c4;color:#fff;cursor:pointer}
+button:disabled{opacity:.5}
+</style>
+</head>
+<body>
+<h1>Student Coordinator</h1>
+<div id="log"></div>
+<form id="f">
+  <input id="q" placeholder="Ask a campus question" autocomplete="off" required>
+  <button id="b">Send</button>
+</form>
+<script>
+const sessionId = "web-" + Math.random().toString(36).slice(2);
+const log = document.getElementById("log");
+function add(cls, who, text) {
+  const d = document.createElement("div"); d.className = "msg " + cls;
+  const w = document.createElement("div"); w.className = "who"; w.textContent = who;
+  const t = document.createElement("div"); t.textContent = text;
+  d.append(w, t); log.append(d); log.scrollTop = log.scrollHeight;
+}
+document.getElementById("f").onsubmit = async (e) => {
+  e.preventDefault();
+  const q = document.getElementById("q"), b = document.getElementById("b");
+  const text = q.value.trim(); if (!text) return;
+  add("you", "You", text); q.value = ""; b.disabled = true;
+  try {
+    const r = await fetch("/chat", {method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({session_id: sessionId, text: text})});
+    const reader = r.body.getReader(); const dec = new TextDecoder(); let buf = "";
+    while (true) {
+      const {done, value} = await reader.read(); if (done) break;
+      buf += dec.decode(value, {stream: true});
+      let i;
+      while ((i = buf.indexOf("\n\n")) >= 0) {
+        const chunk = buf.slice(0, i); buf = buf.slice(i + 2);
+        for (const line of chunk.split("\n")) {
+          if (!line.startsWith("data:")) continue;
+          let ev; try { ev = JSON.parse(line.slice(5)); } catch (x) { continue; }
+          if (ev.error || ev.errorMessage) { add("err", "Error", ev.errorMessage || ev.error); continue; }
+          const parts = (ev.content && ev.content.parts) || [];
+          const t = parts.map(p => p.text || "").join("").trim();
+          if (t) add("agent", ev.author || "agent", t);
+        }
+      }
+    }
+  } catch (err) { add("err", "Error", String(err)); }
+  b.disabled = false; q.focus();
+};
+</script>
+</body>
+</html>
