@@ -1,1 +1,1 @@
-The server_v2.py is the version on copilot -> to be clear, I kept the text files in the bucket in google cloud (campus_files, specifically in the folder called Library); I was told that would work, though I think that was more because it at first thought I wanted to make a process of converting pdfs to txts, but I think it should work, as theoretically the code has the agent going to the bucket and looking through the txt files, searching for whatever is in the request given
+
