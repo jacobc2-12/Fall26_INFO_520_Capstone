@@ -26,9 +26,16 @@ def helper(name, env, desc):
         httpx_client=httpx.AsyncClient(timeout=60, auth=IdTokenAuth(url)))
 
 HELPERS = [
-    ("advising_agent", "ADVISING_URL", "Advising meetings and degree questions"),
-    ("it_agent", "IT_URL", "Wi-Fi, passwords, software problems, IT tickets"),
-    ("library_agent", "LIBRARY_URL", "Library hours, study rooms, events, printing"),
+    ("advising_agent", "ADVISING_URL",
+     "Academic advising: booking or moving advising meetings, open advising slots, "
+     "degree requirements, course planning, and registration questions."),
+    ("it_agent", "IT_URL",
+     "IT help desk for any technology question: Wi-Fi and network, passwords and "
+     "accounts, email, Canvas and other campus systems, software, printing, laptops, "
+     "phones and other devices, device repair, and local computer and phone repair shops (names, addresses, hours, contacts). Searches the IT knowledge base and can open IT tickets."),
+    ("library_agent", "LIBRARY_URL",
+     "Library: hours, study rooms, events, borrowing, printing in the library, and "
+     "other library services. Searches the library knowledge base."),
 ]
 active = [helper(n, e, d) for n, e, d in HELPERS if os.environ.get(e)]
 
@@ -45,11 +52,17 @@ def safety_check(callback_context, llm_response):
 root_agent = Agent(
     model=os.environ["MODEL"],
     name="coordinator",
-    instruction=("Split the student's request into parts. For each part, call the helper "
-                 "tool whose description fits, one call per part. When all helpers have "
-                 "answered, combine their answers into one short reply. If no helper fits "
-                 "a part, say that service is coming soon. Refuse requests about grades, "
-                 "payments, or health records, and offer to open an IT ticket instead."),
+    instruction=(
+        "You route campus support questions to helper tools. Split the student's request "
+        "into parts and call the helper whose description fits each part, one call per part. "
+        "Any question about technology, computers, phones, networks, accounts, software, or device repair, including repair shop names and addresses, goes to "
+        "it_agent. Any question about the library goes to library_agent. Any question about "
+        "advising, courses, or degrees goes to advising_agent. When unsure between helpers, "
+        "call the closest one rather than refusing. Only if a part clearly fits none of the "
+        "helpers, say that service is coming soon. When the helpers answer, combine their "
+        "answers into one short reply and keep any source document names they give. Refuse "
+        "requests about grades, payments, or health records, and offer to open an IT ticket "
+        "instead."),
     tools=[AgentTool(agent=h) for h in active],
     after_model_callback=safety_check,
 )

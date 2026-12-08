@@ -24,9 +24,9 @@ def kb_client(headers=None, timeout=None, auth=None):
 
 root_agent = Agent(
     model=os.environ["MODEL"],
-    name="library_agent",sa-it@info520-capstone-jacob-stevens.iam.gserviceaccount.com
+    name="library_agent",
     description="Answers questions about library hours, study rooms, events, and printing.",
-    instruction=("Always call search_library_faq before answering. Answer only from "
+    instruction=("Always call search_library_documents before answering. Answer only from "
                  "what it returns. If nothing is found, suggest the front desk."),
     tools=[McpToolset(connection_params=StreamableHTTPConnectionParams(
         url=f"{KB_URL}/mcp", httpx_client_factory=kb_client))],
