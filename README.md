@@ -34,6 +34,9 @@ kb-mcp
 Message Format (JSON-RPC2.0)
 Both A2A (agent to agent) and MCP (agent to tool) use JSON-RPC2.0. The caller sends a HTTPS POST. The callee replies with Id and either result or error. A2A uses message/send. MCP uses initialize, tools/list and tools/call. 
 
+Security
+All services were set in Cloud Run - Services with the appropriate authentication linked to the service account. Only the Student-coordinator (chat page) allows public access. The coordinator, advising-agent, it-agent, library-agent, calendar-mcp, ticket-mcp, and kb-mcp require authentication linked to their service account. 
+
 Problems solved during build
 Problem	- Resolution
 * Test requests through gcloud proxy tunnel hung - Sent requests directly to the HTTPS service URL with an identity token
