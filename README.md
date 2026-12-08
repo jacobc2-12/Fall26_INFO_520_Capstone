@@ -41,6 +41,11 @@ No account has project-wide invoke rights.
 
 Every *.run.app URL is served over HTTPS, and every URL in the code starts with https://. The tunnel from gcloud run services proxy uses plain HTTP only between Cloud Shell and the local proxy process.
 
+Measurements
+Hop-status
+<img width="975" height="544" alt="image" src="https://github.com/user-attachments/assets/776a01cb-1d0e-4cfc-9a11-fb422655ad9c" />
+
+
 Problems solved during build
 Problem	- Resolution
 * Test requests through gcloud proxy tunnel hung - Sent requests directly to the HTTPS service URL with an identity token
