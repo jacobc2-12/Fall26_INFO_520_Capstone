@@ -81,7 +81,7 @@ AI Assistance
 Claude, Gemini, CoPilot, and Cloud Assist helped draft deploy and test commands, write first versions of the server and agent code, and troubleshoot deployment errors. The team ran, tested and revised all code.
 
 Team
-Christine Jacob - Architecture Diagram, Coordinator Agent, Library FAQs, created .txt files for IT and Library documents, helper agents, testing
-Kimberly Stevens - Architecture Diagram, GCP setup, budget alerts, service accounts, MCP servers, helper agents, testing
+Christine Jacob - Architecture Diagram, Coordinator Agent, Library FAQs, created .txt files for Library documents, helper agents, testing
+Kimberly Stevens - Architecture Diagram, GCP setup, budget alerts, service accounts, MCP servers, helper agents, testing, created .txt files for IT documents
 
 
