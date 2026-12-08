@@ -37,6 +37,10 @@ Both A2A (agent to agent) and MCP (agent to tool) use JSON-RPC2.0. The caller se
 Security
 All services were set in Cloud Run - Services with the appropriate authentication linked to the service account. Only the Student-coordinator (chat page) allows public access. The coordinator, advising-agent, it-agent, library-agent, calendar-mcp, ticket-mcp, and kb-mcp require authentication linked to their service account. 
 
+No account has project-wide invoke rights.
+
+Every *.run.app URL is served over HTTPS, and every URL in the code starts with https://. The tunnel from gcloud run services proxy uses plain HTTP only between Cloud Shell and the local proxy process.
+
 Problems solved during build
 Problem	- Resolution
 * Test requests through gcloud proxy tunnel hung - Sent requests directly to the HTTPS service URL with an identity token
