@@ -13,15 +13,6 @@ Private Zone (Cloud Run, IAM Authentication): Coordinator agent with its safety 
 Data: Firstore stores IT tickets. The knowledge base server search IT and Library documents stored with the server.
 Model: Every agent calls Gemini (gemini-3.8-flash) through Gemini Enterprise Agent Platform (formerly Vertex AI), using global location. Region=us-central1 was not always offered.
 
-Services
-chat-ui - chat page - HTTPS +SSE calls coordinator - service account: sa-ui
-coordinator - ADK agent - ADK API (HTTP + SSE) calls helper agents - service account: sa-coordinator
-advising-agent - ADK agent - A2A (JSON - RPC) calls calendar-mcp - service account: sa-advising
-it-agent - ADK agent - A2A (JSON-RPC) calls ticket-mcp, kb-mcp - service account: sa-it
-library-agent - ADK agent - A2A (JSON-RPC) calls kb-mcp - service account: library-agent
-calendar-mcp - MCP server - MCP over streamable HTTP - service account: sa-calendar-mcp
-ticket-mcp - MCP server - MCP over streamable HTTP - service account: sa-ticket-mcp
-kb-mcp - MCP server  MCP over streamable HTTP - service account: sa-kb-mcp
 
 GCP project: info520-capstone-jacob-stevens
 Region=us-central1
