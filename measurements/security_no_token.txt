@@ -1,0 +1,7 @@
+coordinator: 403
+advising-agent: 403
+it-agent: 403
+library-agent: 403
+calendar-mcp: 403
+ticket-mcp: 403
+kb-mcp: 403

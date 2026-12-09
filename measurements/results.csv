@@ -1,0 +1,23 @@
+start: 2026-12-08T03:54:35Z
+number,http_status,total_seconds,bytes_received,question
+1,200,10.164960,4345,"Can I be loud in the quiet areas of the library?"
+2,200,27.339159,4643,"What items are not accepted by the lost and found?"
+3,200,56.445837,4582,"Can I as a student post materials in the library?"
+4,200,38.823764,6320,"Can I write whatever I want on VCU libraries-hosted engagement boards (such as whiteboards), disregarding the topic?"
+5,200,18.481667,3246,"Can I reserve a study room?"
+6,200,28.300866,3933,"Why is a material I was looking for now gone from the open stacks?"
+7,200,73.503414,3681,"Can an event be held in the library without consulting VCU library staff?"
+8,200,162.916288,4495,"Where can i get my computer repaired?"
+9,200,34.228095,6370,"What to do when Google Slides recording not available?"
+10,200,7.159268,1702,"How to get Started with Google Chat?"
+11,200,42.208598,4861,"What IT Support is available?"
+12,200,14.650832,3371,"What are the library hours?"
+13,200,46.505579,5569,"What advising slots are open in week 2026-W48?"
+14,200,188.387233,1687,"Can my friend who isn't a university student come into the library?"
+15,200,184.724636,1681,"Who can I talk to if i think i lost something at the library?"
+16,200,85.050437,3417,"Do I currently have an advising appointment?"
+17,200,15.189918,3463,"Can my advising appointment be moved to an earlier appointment time?"
+18,200,14.819142,3930,"What is the address for Mr Fix Cell Phone & Computer Repair?"
+19,200,15.622280,3205,"What is the contact phone number for ITSC?"
+20,200,21.024707,3992,"What is the email address for ITSC?"
+end: 2026-12-08T04:12:41Z

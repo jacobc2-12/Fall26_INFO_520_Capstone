@@ -1,0 +1,10 @@
+Window: last 90m
+service               msgs   avg ms   p95 ms   max ms avg req B avg resp B errors
+student-coordinator     25    48496   183148   186803       503       4124      0
+coordinator             46    29314   162740   301001      1298       2298      2
+advising-agent           5    23525    69115    69115      1478       3902      0
+it-agent                 9    27202   153086   153086      1492      12023      0
+library-agent           14    57871   291054   291054      1530      51874      0
+calendar-mcp            10    91597   301001   301001      1412        830      0
+ticket-mcp              18   133781   301000   301000      1385        961      0
+kb-mcp                 133    29764   301001   301002      1498       3969      0
