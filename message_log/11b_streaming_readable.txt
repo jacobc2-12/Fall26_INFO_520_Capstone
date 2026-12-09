@@ -1,0 +1,24 @@
+02:11:34  coordinator: calls advising_agent
+02:11:34  coordinator: calls it_agent
+
+02:11:44  coordinator: answer from advising_agent:
+    {"result": "The open advising slots for week 2026-W48 are:\n- Tuesday at 10:00\n- Thursday at 14:00"}
+02:11:44  coordinator: answer from it_agent:
+    {"result": "I searched the IT documents, but could not find any articles or troubleshooting steps regarding Wi-Fi issues.\n\nSince the documents do not solve the problem, I have opened a support ticket for you:\n\n- **Ticket ID:** `qxgB130sVqXUXt2hJVaG`\n- **Student ID:** `demo-001`\n- **Summary:** Unable to connect to Wi-Fi"}
+
+02:11:46  coordinator: says:
+    Here is the information you requested:
+
+### Advising Slots
+The open advising slots for week **2026-W48** are:
+- **Tuesday at 10:00**
+- **Thursday at 14:00**
+
+---
+
+### IT Support (Wi-Fi)
+A support ticket has been opened for your Wi-Fi issue:
+- **Ticket ID:** `qxgB130sVqXUXt2hJVaG`
+- **Student ID:** `demo-001`
+- **Summary:** Unable to connect to Wi-Fi
+

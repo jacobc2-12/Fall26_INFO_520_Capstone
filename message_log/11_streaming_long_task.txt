@@ -1,0 +1,5 @@
+01:48:36  "name":"advising_agent" "name":"it_agent" 
+01:49:07  "name":"advising_agent" "name":"it_agent" 
+01:49:09  "name":"advising_agent" 
+01:49:24  "name":"advising_agent" 
+01:49:26  "text":"**Advising Slots:**\nThere was an issue retrieving the advising slots for week 2026-W48 du 

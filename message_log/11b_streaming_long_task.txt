@@ -1,0 +1,3 @@
+02:06:50  "name":"advising_agent" "name":"it_agent" 
+02:07:34  "name":"advising_agent" "name":"it_agent" 
+02:07:36  "text":"**Advising Slots:**\nThe open advising slots for week 2026-W48 are:\n- Tuesday at 10:00\n- 
