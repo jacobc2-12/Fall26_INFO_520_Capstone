@@ -13,6 +13,8 @@ Private Zone (Cloud Run, IAM Authentication): Coordinator agent with its safety 
 Data: Firstore stores IT tickets. The knowledge base server search IT and Library documents stored with the server.
 Model: Every agent calls Gemini (gemini-3.8-flash) through Gemini Enterprise Agent Platform (formerly Vertex AI), using global location. Region=us-central1 was not always offered.
 
+<img width="614" height="421" alt="image" src="https://github.com/user-attachments/assets/e22c8462-fbc3-45c1-89a9-815a0defcc70" />
+
 
 GCP project: info520-capstone-jacob-stevens
 Region=us-central1
