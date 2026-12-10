@@ -5,6 +5,9 @@ Autonomous Multi-Agent Campus Support System on GCP
 
 A student types a campus question into a chat page, for example "I need to move my advising meeting and my laptop cannot connect to campus WiFi." A Coordinator agent splits the request and sends each part to a helper agent over the Agent2Agent (A2A) protocol. Each agent uses tools by MCP servers to do the work. Every part runs as its own service on Google Cloud Run, and all the traffic between parts is HTTPS with Google Identity tokens.
 
+Here is the link to our student chat page: https://student-coordinator-fi226jvm7q-uc.a.run.app/
+Note: Please open the link in an incognito tab.
+
 No real student records was used. All student data in this project is fake.
 
 Architecture
